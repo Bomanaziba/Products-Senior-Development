@@ -69,3 +69,4 @@ flowchart LR
 ```
 
 The current implementation uses JSON file storage and a no-op event publisher for local simplicity. In production, `IProductRepository` can be replaced with a database-backed implementation and `IProductEventPublisher` can publish to Kafka, RabbitMQ, SNS/SQS, Azure Service Bus, or another broker without changing API controllers or domain logic.
+# Products-Senior-Development
