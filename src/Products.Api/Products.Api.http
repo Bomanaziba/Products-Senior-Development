@@ -1,0 +1,32 @@
+@Products.Api_HostAddress = http://localhost:5080
+@ApiKey = local-dev-api-key
+
+GET {{Products.Api_HostAddress}}/health
+Accept: application/json
+
+###
+
+POST {{Products.Api_HostAddress}}/api/products
+Accept: application/json
+Content-Type: application/json
+X-Api-Key: {{ApiKey}}
+
+{
+  "name": "Trail Bottle",
+  "colour": "Blue",
+  "price": 24.99,
+  "description": "Insulated stainless steel bottle",
+  "sku": "BOT-BLU-001"
+}
+
+###
+
+GET {{Products.Api_HostAddress}}/api/products
+Accept: application/json
+X-Api-Key: {{ApiKey}}
+
+###
+
+GET {{Products.Api_HostAddress}}/api/products/colour/blue
+Accept: application/json
+X-Api-Key: {{ApiKey}}
